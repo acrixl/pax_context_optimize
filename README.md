@@ -1,6 +1,6 @@
 # `context_optimize` — model-driven context pruning for Pax
 
-*Version 0.1a*
+*Version 0.2*
 
 A Pax plugin that gives the model an `edit_context()` tool: at any step the model can
 decide which parts of the current conversation context are no longer relevant and remove

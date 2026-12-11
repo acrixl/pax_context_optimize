@@ -1,4 +1,4 @@
-"""`context_optimize` -- (v0.1a) let the model prune its own conversation history.
+"""`context_optimize` -- (v0.2) let the model prune its own conversation history.
 
 A Pax plugin giving the model an `edit_context()` tool it can call at any step to
 remove or condense parts of the current context that are no longer relevant:
@@ -17,7 +17,7 @@ and run `/plugins reload context_optimize` (or restart Pax).
 
 from __future__ import annotations
 
-__version__ = '0.1a'
+__version__ = '0.2'
 
 import json
 from collections.abc import Callable, Sequence
@@ -901,7 +901,7 @@ class AuditLog:
 
 
 class ContextOptimize(Plugin[ContextOptimizeSettings]):
-    """context_optimize v0.1a: model-driven context pruning -- the edit_context tool, review triggers, and /context_optimize.
+    """context_optimize v0.2: model-driven context pruning -- the edit_context tool, review triggers, and /context_optimize.
 
     The version literal above is what /plugins shows: the listing reads docstrings
     statically via AST, without running the module, so it cannot interpolate

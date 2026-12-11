@@ -55,12 +55,7 @@ The file and reader exist; only the command surface is missing.
 The JSONL file grows without bound (one line per call; slow in practice, but unbounded).
 Cap at N records with rotation, or prune records older than a month on load.
 
-### 9. Version bump discipline
-`0.1a` predates settings menu, persistence, smart condense and the audit trail. Bump to
-`0.2a` at the next release and remember the three places that carry it: `__version__`,
-the class docstring (shown by `/plugins`, read statically), and README.
-
-### 10. Session-scoped vs lifetime statistics split
+### 9. Session-scoped vs lifetime statistics split
 Statistics are cumulative forever; "how did this session go" is no longer answerable.
 Consider writing a per-session summary line into the audit trail at run end, so
 lifetime totals stay in the sidecar while per-run history lives in the JSONL.
@@ -76,3 +71,5 @@ lifetime totals stay in the sidecar while per-run history lives in the JSONL.
   multi-block responses.
 - Metadata-only audit trail (`context_optimize.audit.jsonl`), refusals included.
 - Formal test suite in `tests/` (71 tests, stdlib unittest).
+- Version bump discipline: bumped to 0.2 in all three places — `__version__`, the
+  class docstring (read by `/plugins`), and the README.
